@@ -66,7 +66,7 @@ const vehicleData = [
             'images/buses/20B.jpeg',
             'images/buses/wi.jpeg',
             'images/buses/qi.jpeg',
-            'images/buses/photo-16.jpeg'
+            'images/buses/g1.jpeg'
         ]
     },
     {
@@ -79,7 +79,7 @@ const vehicleData = [
             'images/buses/31B.jpeg',
             'images/buses/wi.jpeg',
             'images/buses/qi.jpeg',
-            'images/buses/photo-16.jpeg'
+            'images/buses/g3.jpeg'
         ]
     },
     {
@@ -92,7 +92,7 @@ const vehicleData = [
             'images/buses/45B.jpeg',
             'images/buses/ei.jpeg',
             'images/buses/uu.jpeg',
-            'images/buses/photo-16.jpeg'
+            'images/buses/g2.jpeg'
         ]
     }
 ];
