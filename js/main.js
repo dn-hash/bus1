@@ -166,7 +166,7 @@ const serviceDetailsData = [
         title: '2. บริการให้เช่ารถบัสสำหรับการท่องเที่ยว',
         img: 'images/buses/2ท่องเที่ยว.jpeg',
         desc: 'เดินทางท่องเที่ยวพักผ่อนทั่วไทย ทั้งแบบไปเช้า-เย็นกลับ และค้างคืน ห้องโดยสารกว้างขวาง เบาะเอนนอนสบาย',
-        points: ['รองรับเส้นทางท่องเที่ยวทั่วประเทศ ทั้งภาคเหนือ กลาง อีสาน ใต้', 'มีระบบความบันเทิง ทีวี คาราโอเกะ และช่องชาร์จ USB', 'วางแผนจุดแวะพักและเวลาเดินทางได้อย่างยืดหยุ่น']
+        points: ['รองรับเส้นทางท่องเที่ยวทั่วประเทศ ทั้งภาคเหนือ กลาง อีสาน ใต้', 'มีระบบความบันเทิง ทีวี คาราโอเกะ', 'วางแผนจุดแวะพักและเวลาเดินทางได้อย่างยืดหยุ่น']
     },
     {
         badge: 'กรุ๊ปส่วนตัว',
@@ -201,10 +201,12 @@ const serviceDetailsData = [
 function openServiceModal(idx) {
     const s = serviceDetailsData[idx];
     if (!s) return;
-    document.getElementById('sm-badge').textContent = s.badge;
-    document.getElementById('sm-title').textContent = s.title;
+    window.currentServiceIdx = idx;
+    const langDict = (typeof i18nData !== 'undefined' && typeof currentLang !== 'undefined' && i18nData[currentLang]) ? i18nData[currentLang] : {};
+    document.getElementById('sm-badge').textContent = langDict[`icon_${idx + 1}`] || s.badge;
+    document.getElementById('sm-title').textContent = langDict[`srv_${idx + 1}_title`] || s.title;
     document.getElementById('sm-img').src = s.img;
-    document.getElementById('sm-img').alt = s.title;
+    document.getElementById('sm-img').alt = langDict[`srv_${idx + 1}_title`] || s.title;
     document.getElementById('sm-desc').textContent = s.desc;
     document.getElementById('sm-points').innerHTML = s.points.map(p =>
         `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-[#008E9B] mt-1 shrink-0"></i><span>${p}</span></li>`
